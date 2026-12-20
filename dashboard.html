@@ -1,0 +1,20 @@
+<!doctype html><html><meta charset="utf-8"><title>AIISM Attendance</title>
+<style>
+body{font:16px system-ui;background:#101c31;color:#fff;margin:0;padding:6%}
+main{max-width:1000px;margin:auto}h1{font-size:38px}small{color:#38d6b4}
+section{background:#20314b;border-radius:14px;padding:24px;margin:18px 0}
+strong{font-size:36px;color:#38d6b4}td,th{text-align:left;padding:12px;border-bottom:1px solid #40536d}
+table{width:100%;border-collapse:collapse}
+</style>
+<main><small>AIISM · ATTENDANCE SYSTEM</small><h1>Attendance dashboard</h1>
+<section>Cards recorded this session<br><strong id="count">0</strong></section>
+<section><h2>Recent attendance</h2><table><thead><tr><th>Card</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></section></main>
+<script>
+async function refresh(){
+ let data=await (await fetch('/data')).json();
+ document.getElementById('count').textContent=data.length;
+ let rows=document.getElementById('rows');rows.replaceChildren();
+ for(let r of data){let tr=document.createElement('tr');
+ for(let value of [r.card,r.date,r.time,'Present']){let td=document.createElement('td');td.textContent=value;tr.append(td)}rows.append(tr)}
+}refresh();setInterval(refresh,1000);
+</script></html>
